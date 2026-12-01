@@ -62,7 +62,7 @@ jobs:
       fw: ${{ steps.pick.outputs.fw }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Pick payload versions
         id: pick
@@ -88,12 +88,12 @@ jobs:
     name: pack (${{ matrix.channel }}, ${{ matrix.ref }})
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Checkout itsPLK payload
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: itsPLK/ps5-webkit-autoloader
           ref: ${{ matrix.ref }}
@@ -102,7 +102,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 20
 
@@ -133,7 +133,7 @@ jobs:
           bash ./pack/check_packed.sh "$ver" "$REF"
 
       - name: Upload packed payload
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: packed-${{ matrix.channel }}
           path: |
@@ -154,7 +154,7 @@ jobs:
         channel: ${{ fromJSON(needs.resolve.outputs.channels) }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # Only mklittlefs is built from vendor/; the other submodule is never used.
       - name: Checkout mklittlefs
@@ -165,7 +165,7 @@ jobs:
       # only PR builds, which publish nothing, restore it.
       - name: Restore Arduino cores
         if: github.event_name == 'pull_request'
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             ~/.arduino15-esp32-2
@@ -178,7 +178,7 @@ jobs:
       - name: Save Arduino cores
         if: github.event_name != 'pull_request'
         continue-on-error: true
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             ~/.arduino15-esp32-2
@@ -193,7 +193,7 @@ jobs:
         run: rm -rf host/packed
 
       - name: Download packed payload
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: packed-${{ matrix.channel }}
 
@@ -201,7 +201,7 @@ jobs:
         run: make common
 
       - name: Upload common
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: firmware-common-${{ matrix.channel }}
           path: |
@@ -224,7 +224,7 @@ jobs:
         board: [pico, devkit, s2, s3, c3]
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # Only mklittlefs is built from vendor/; the other submodule is never used.
       - name: Checkout mklittlefs
@@ -235,7 +235,7 @@ jobs:
       # only PR builds, which publish nothing, restore it.
       - name: Restore Arduino cores
         if: github.event_name == 'pull_request'
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             ~/.arduino15-esp32-2
@@ -249,7 +249,7 @@ jobs:
         run: make -C vendor/mklittlefs
 
       - name: Download common
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: firmware-common-${{ matrix.channel }}
 
@@ -266,7 +266,7 @@ jobs:
           if [ "$size" -le 1000000 ] || [ "$size" -gt 4194304 ]; then echo "unexpected image size" >&2; exit 1; fi
 
       - name: Upload ${{ matrix.board }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: bin-${{ matrix.channel }}-${{ matrix.board }}
           path: build/${{ matrix.board }}/esp32-arduino.${{ matrix.board }}.merged.bin
@@ -286,17 +286,17 @@ jobs:
         channel: ${{ fromJSON(needs.resolve.outputs.channels) }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Download bins
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: bin-${{ matrix.channel }}-*
           merge-multiple: true
           path: bins
 
       - name: Download payload version
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: firmware-common-${{ matrix.channel }}
           path: common
@@ -377,12 +377,12 @@ jobs:
       contents: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
 
       - name: Download packed payload
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: packed-stable
           path: packed-new
@@ -415,7 +415,7 @@ jobs:
       actions: read
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Open or close the build-failure issue
         env:
