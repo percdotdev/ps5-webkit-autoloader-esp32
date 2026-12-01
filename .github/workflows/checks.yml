@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 2
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # Every check runs even when an earlier one fails, so one run lists every problem.
       - name: Workflows (actionlint)
